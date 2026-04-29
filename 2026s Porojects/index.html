@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Software Ticket Form</title>
+<style>
+.requestCard
+{
+border: 2px solid black;
+width: 700px;
+height: 300px;
+}
+.lowPriority
+{
+color: green;
+}
+.medPriority
+{
+color: yellow;
+}
+.highPriority
+{
+color:red;
+}
+</style>
+</head>
+<body>
+<script>
+var ReqName=""
+var FeatName=""
+var PriorityLvl=""
+var Desc=""
+var Requests=""
+var Status=""
+function SubmitRequest()
+{
+ReqName=document.getElementById("UName").value
+FeatName=document.getElementById("FeatureName").value
+Desc=document.getElementById("FDesc").value
+PriorityLvl=document.getElementById("PLvl").value
+if(ReqName=="" || FeatName=="" || Desc=="" || PriorityLvl=="")
+{
+    alert("Please fill all fields.")
+}
+else
+{
+    Status="New"
+    if (PriorityLvl=="low")
+        {
+            Requests=Requests+"<div class='requestCard'><b>Priority: </b><b class='lowPriority'>"+PriorityLvl+"</b><br/><b>Name: </b>"+ReqName+"<br/><b>Feature Name: </b><b>"+FeatName+"</b><br/><b>Description: </b><br/><a>"+Desc+"</a><h2>Status: "+Status+"</h2></div>"
+        }
+    else
+    {
+        if(PriorityLvl=="medium")
+        {
+            Requests=Requests+"<div class='requestCard'><b>Priority: </b><b class='medPriority'>"+PriorityLvl+"</b><br/><b>Name: </b>"+ReqName+"<br/><b>Feature Name: </b><b>"+FeatName+"</b><br/><b>Description: </b><br/><a>"+Desc+"</a><h2>Status: "+Status+"</h2></div>"
+        }
+        else
+        {
+            Requests=Requests+"<div class='requestCard'><b>Priority: </b><b class='highPriority'>"+PriorityLvl+"</b><br/><b>Name: </b>"+ReqName+"<br/><b>Feature Name: </b><b>"+FeatName+"</b><br/><b>Description: </b><br/><a>"+Desc+"</a><h2>Status: "+Status+"</h2></div>"
+        }
+    }
+    document.getElementById("RequestCard").innerHTML=Requests 
+}
+}
+</script>
+<h1>Software Request Form</h1>
+<h2>Submit a Request:</h2>
+<!--<form>-->
+User Name:<input type="text" id="UName">
+<br/>
+Feature Name:<input type="text" id="FeatureName">
+<br/>
+Description:<input type="text" id="FDesc">
+<br/>
+Priority:<select id="PLvl">
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+<br/>
+<button onclick="SubmitRequest()">Submit Your Request</button>
+<!--</form>-->
+<hr/>
+<h2>View a Request</h2>
+<div id="RequestCard"></div>
+</body>
+</html>
